@@ -1,0 +1,17 @@
+services:
+  auto-pixel-cover:
+    build: .
+    container_name: auto-pixel-cover
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      OUTPUT_DIR: /data/output
+      TARGET: "64"          # pixel grid (64x64)
+      OUTPUT_SCALE: "8"     # final image size = TARGET * OUTPUT_SCALE (512x512)
+      CROP_SQUARE: "true"
+      HA_BASE_URL: "http://homeassistant.local:8123"  # change to your HA URL
+      REQUEST_TIMEOUT_SECONDS: "15"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
