@@ -7,12 +7,17 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import io
 
 from PIL import Image, ImageOps
 
 
-def load_image(path: str | Path) -> Image.Image:
-    img = Image.open(path)
+def load_image(path: str | Path | bytes | io.BytesIO) -> Image.Image:
+    """Load an image from a path, bytes, or file-like object."""
+    if isinstance(path, (bytes, bytearray)):
+        img = Image.open(io.BytesIO(path))
+    else:
+        img = Image.open(path)
     img = ImageOps.exif_transpose(img)
     return img.convert("RGBA")
 
